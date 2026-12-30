@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Year 2027 | A Special Surprise</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050509;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.screen {
+    min-height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 25px;
+}
+
+.screen.active {
+    display: flex;
+}
+
+h1 {
+    font-size: clamp(35px, 8vw, 75px);
+    color: #f5cf72;
+    margin-bottom: 20px;
+}
+
+p {
+    color: #ccc;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: bold;
+    padding: 17px 35px;
+    border-radius: 50px;
+    margin-top: 25px;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.06);
+}
+
+.primary {
+    background: linear-gradient(120deg, #f5cf72, #bd8530);
+    color: #160d00;
+    box-shadow: 0 0 25px #d6a84e66;
+}
+
+.secondary {
+    background: #242432;
+    color: white;
+}
+
+.small {
+    font-size: 13px;
+    padding: 12px 20px;
+}
+
+/* BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+    radial-gradient(circle at 20% 30%, #9b6b2522, transparent 35%),
+    radial-gradient(circle at 80% 70%, #7a2ca622, transparent 35%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* COUNTDOWN */
+
+#countNumber {
+    font-size: 150px;
+    font-weight: bold;
+    color: #f5cf72;
+    animation: zoom .8s ease;
+}
+
+@keyframes zoom {
+    0% {
+        transform: scale(2);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* WISH */
+
+.wish-title {
+    animation: fadeUp 1.5s ease;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.year {
+    font-size: clamp(65px, 15vw, 130px);
+    font-weight: 900;
+    background: linear-gradient(90deg, #fff0b5, #e9ad37, #fff0b5);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 35px #dba83c55;
+    margin: 15px 0;
+}
+
+.surprise-button {
+    font-size: clamp(17px, 4vw, 23px);
+    padding: 24px 45px;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #f9d77e, #d59a32);
+    color: #1b1200;
+    box-shadow: 0 0 35px #e6b34b66;
+    animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+    0%,100% {
+        box-shadow: 0 0 20px #e6b34b66;
+    }
+    50% {
+        box-shadow: 0 0 45px #e6b34bcc;
+    }
+}
+
+/* FIREWORKS */
+
+canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* CAMERA */
+
+video {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 15px;
+    margin-top: 20px;
+    background: #111;
+}
+
+.recording {
+    color: #ff5555;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media(max-width:500px) {
+    .surprise-button {
+        padding: 22px 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<!-- SCREEN 1: CAMERA CONSENT -->
+
+<section class="screen active" id="permission">
+
+    <h1>✨ A Little Surprise ✨</h1>
+
+    <p>
+        Before we reveal your surprise...<br><br>
+        Would you like to record your reaction?
+    </p>
+
+    <button class="primary" onclick="startExperience(true)">
+        YES, I like to❤️
+    </button>
+
+    <button class="secondary" onclick="startExperience(false)">
+        CONTINUE With Recording
+    </button>
+
+</section>
+
+
+<!-- SCREEN 2: COUNTDOWN -->
+
+<section class="screen" id="countdown">
+
+    <div id="countNumber">3</div>
+
+</section>
+
+
+<!-- SCREEN 3: NEW YEAR WISH -->
+
+<section class="screen" id="wish">
+
+    <div class="wish-title">
+
+        <h1>✨ HAPPY NEW YEAR ✨</h1>
+
+        <div class="year">2027</div>
+
+        <p>
+            A new year, a new beginning,<br>
+            new memories and endless happiness.
+            <br><br>
+            May this year bring you beautiful moments,
+            success and everything your heart wishes for.
+        </p>
+
+        <button class="surprise-button" onclick="openSurprise()">
+            🎁 OPEN YOUR SURPRISE 🎁
+        </button>
+
+        <p style="font-size:12px;margin-top:20px">
+            Something special is waiting for you...
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- SCREEN 4: SURPRISE -->
+
+<section class="screen" id="surprise">
+
+    <h1>🎆 2027 🎆</h1>
+
+    <p style="font-size:22px">
+        May your year be unforgettable!
+    </p>
+
+    <p style="margin-top:20px">
+        Wishing you 365 days of happiness ❤️
+    </p>
+
+</section>
+
+
+<!-- CAMERA PREVIEW -->
+
+<div id="cameraArea" class="hidden"
+style="
+position:fixed;
+bottom:15px;
+right:15px;
+width:180px;
+background:#171720;
+padding:10px;
+border-radius:12px;
+z-index:10;
+">
+
+    <video id="camera" autoplay muted playsinline></video>
+
+    <div class="recording" id="recordStatus">
+        ● RECORDING
+    </div>
+
+    <button class="secondary small"
+    onclick="stopRecording()">
+        STOP RECORDING
+    </button>
+
+</div>
+
+
+<!-- BACKGROUND AUDIO -->
+
+<audio id="music" loop>
+    <source src="assets/background-music.mp3" type="audio/mpeg">
+</audio>
+
+
+<script>
+
+// SCREEN CONTROL
+
+function showScreen(id) {
+
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+}
+
+
+// CAMERA AND RECORDING
+
+let stream = null;
+let recorder = null;
+let recordedChunks = [];
+let recordingStopped = false;
+
+async function startExperience(recordConsent) {
+
+    if(recordConsent) {
+
+        try {
+
+            stream = await navigator.mediaDevices.getUserMedia({
+                video: {
+                    facingMode: "user"
+                },
+                audio: true
+            });
+
+            document.getElementById("camera").srcObject = stream;
+
+            document.getElementById("cameraArea").classList.remove("hidden");
+
+            recordedChunks = [];
+
+            recorder = new MediaRecorder(stream);
+
+            recorder.ondataavailable = event => {
+
+                if(event.data.size > 0) {
+                    recordedChunks.push(event.data);
+                }
+
+            };
+
+            recorder.onstop = () => {
+
+                recordingStopped = true;
+
+                const blob = new Blob(recordedChunks, {
+                    type: recorder.mimeType
+                });
+
+                // Upload will be connected to Firebase
+                // in the next development step.
+
+                console.log("Recording ready:", blob);
+
+            };
+
+            recorder.start();
+
+        } catch(error) {
+
+            alert("Camera permission was not granted. You can continue without recording.");
+
+        }
+
+    }
+
+    startCountdown();
+
+}
+
+
+// COUNTDOWN
+
+function startCountdown() {
+
+    showScreen("countdown");
+
+    let number = 3;
+
+    const element = document.getElementById("countNumber");
+
+    element.textContent = number;
+
+    const timer = setInterval(() => {
+
+        number--;
+
+        if(number > 0) {
+
+            element.textContent = number;
+
+            element.style.animation = "none";
+            void element.offsetWidth;
+            element.style.animation = "zoom .8s ease";
+
+        } else {
+
+            clearInterval(timer);
+
+            showScreen("wish");
+
+        }
+
+    }, 1000);
+
+}
+
+
+// OPEN SURPRISE
+
+function openSurprise() {
+
+    const music = document.getElementById("music");
+
+    music.play().catch(error => {
+        console.log("Audio playback error:", error);
+    });
+
+    showScreen("surprise");
+
+    launchFireworks();
+
+}
+
+
+// STOP RECORDING
+
+function stopRecording() {
+
+    if(recorder && recorder.state !== "inactive") {
+
+        recorder.stop();
+
+    }
+
+    if(stream) {
+
+        stream.getTracks().forEach(track => track.stop());
+
+    }
+
+    document.getElementById("cameraArea").classList.add("hidden");
+
+}
+
+
+// FIREWORKS ANIMATION
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+function resizeCanvas() {
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+}
+
+resizeCanvas();
+
+window.addEventListener("resize", resizeCanvas);
+
+let particles = [];
+
+function createFirework() {
+
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height * 0.6;
+
+    for(let i = 0; i < 45; i++) {
+
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 5 + 1;
+
+        particles.push({
+
+            x,
+            y,
+
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+
+            life: 100,
+
+            size: Math.random() * 3 + 1
+
+        });
+
+    }
+
+}
+
+function animateFireworks() {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach((p, index) => {
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        p.vy += 0.025;
+
+        p.life--;
+
+        ctx.globalAlpha = p.life / 100;
+
+        ctx.fillStyle = "#f5cf72";
+
+        ctx.beginPath();
+
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+
+        ctx.fill();
+
+        if(p.life <= 0) {
+
+            particles.splice(index, 1);
+
+        }
+
+    });
+
+    ctx.globalAlpha = 1;
+
+    requestAnimationFrame(animateFireworks);
+
+}
+
+animateFireworks();
+
+function launchFireworks() {
+
+    setInterval(createFirework, 500);
+
+}
+
+</script>
+
+</body>
+</html>
